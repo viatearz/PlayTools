@@ -298,6 +298,7 @@ class EnhancedBuiltinMouseSupport {
         let middleButtonHandler = currentMouse.mouseInput?.middleButton?.pressedChangedHandler
         let mouseMovedHandler = currentMouse.mouseInput?.mouseMovedHandler
         let scrollWheelHandler = currentMouse.mouseInput?.scroll.valueChangedHandler
+        let sensitivity = PlaySettings.shared.sensitivity * 2
 
         for mouse in GCMouse.mice() {
             mouse.mouseInput?.leftButton.pressedChangedHandler = { button, value, pressed in
@@ -320,7 +321,7 @@ class EnhancedBuiltinMouseSupport {
 
             mouse.mouseInput?.mouseMovedHandler = { mouse, deltaX, deltaY in
                 if ControlMode.mode.cursorHidden() {
-                    mouseMovedHandler?(mouse, deltaX, deltaY)
+                    mouseMovedHandler?(mouse, deltaX * sensitivity, deltaY * sensitivity)
                 }
             }
 
